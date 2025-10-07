@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Academia Superbody Fit</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <style>
+    @import url("https://fonts.googleapis.com/css?family=Nunito:wght@200;300;400;600&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      text-decoration: none;
+      list-style: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #0e0a09;
+      color: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --black: #000000;
+      --degrade-btn: linear-gradient(#fe9611, #ff5c00);
+    }
+
+    .container {
+      max-width: 1440px;
+      padding: 0 5%;
+      margin: 0 auto;
+    }
+
+    .btn-gradiente {
+      padding: 10px 25px;
+      color: #e3e3fa;
+      border: none;
+      cursor: pointer;
+      background-image: var(--degrade-btn);
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn-gradiente:hover {
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      position: relative;
+    }
+
+    .logo a {
+      font-size: 18px;
+      font-weight: bold;
+      color: rgb(202, 230, 209);
+    }
+    .logo a h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .ul {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ul li {
+      margin: 0 10px;
+      font-size: 15px;
+    }
+
+    .ul li a {
+      color: rgb(240, 227, 227);
+    }
+
+    nav a:hover {
+      color: #00ff66;
+    }
+
+    header {
+      padding-bottom: 20px;
+    }
+
+    main .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      color: #03640e;
+      padding: 6px;
+      flex-direction: column;
+    }
+
+    /* === AJUSTE DO CARROSSEL RESPONSIVO === */
+    .main-img.slider {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      max-height: 600px;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+
+    .main-img.slider img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .main-img.slider img.active {
+      opacity: 1;
+    }
+
+    .main-text-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #c3e9c5;
+      text-align: center;
+      text-shadow: 2px 2px 6px #000;
+      padding: 0 1rem;
+      width: 100%;
+      max-width: 90%;
+    }
+
+    .main-text-overlay h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .main-text-overlay h2 {
+      font-size: 1.2rem;
+    }
+
+    /* Media queries para responsividade do carrossel e do texto */
+    @media (max-width: 1024px) {
+      .main-img.slider {
+        height: 50vh;
+      }
+
+      .main-text-overlay h1 {
+        font-size: 2rem;
+      }
+
+      .main-text-overlay h2 {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #1c1c1c;
+        padding: 10px 0;
+      }
+
+      .ul.active {
+        display: flex;
+      }
+
+      .ul li {
+        width: 100%;
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      .main-text-overlay h1 {
+        font-size: 1.5rem;
+      }
+
+      .main-text-overlay h2 {
+        font-size: 0.9rem;
+      }
+
+      .main-img.slider {
+        height: 45vh;
+      }
+
+      .logo a h1 {
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      .container-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .btn-gradiente {
+        width: 100%;
+        padding: 12px;
+      }
+
+      .plano-card {
+        width: 90%;
+      }
+
+      /* Aqui: evitar cortes nas imagens em telas menores */
+      .main-img.slider img {
+        object-fit: contain;
+        background-color: #000;
+      }
+    }
+
+    /* Outras seções do seu site continuam iguais */
+    .sobre {
+      background-color: #1c1c1c;
+      padding: 50px 0;
+      text-align: center;
+    }
+    .sobre h1 {
+      font-size: 2rem;
+      color: #fff;
+    }
+    .sobre h2 {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    .galeria {
+      padding: 3rem 2rem;
+      text-align: center;
+      background: #111;
+    }
+    .galeria h2 {
+      color: #cde3d6;
+      margin-bottom: 2rem;
+    }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .galeria img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .galeria img:hover {
+      transform: scale(1.05);
+    }
+
+    .plano-section {
+      padding: 50px 20px;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+    .plano-section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    .plano-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .plano-card {
+      background: #1a1a1a;
+      padding: 20px;
+      width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s;
+      text-align: center;
+      color: #fff;
+    }
+    .plano-card:hover {
+      transform: translateY(-5px);
+    }
+    .plano-card h3 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .plano-card h3 span {
+      font-size: 1rem;
+      color: #aaa;
+    }
+    .plano-tipo {
+      font-weight: bold;
+      background: #000;
+      color: #fff;
+      padding: 8px 0;
+      margin: 15px 0;
+    }
+    .destaque {
+      border: 2px solid orange;
+      background: #2c2c2c;
+      transform: scale(1.05);
+    }
+    .destaque-titulo {
+      background: orange;
+      color: #000;
+    }
+    .beneficios {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      margin-top: 20px;
+    }
+    .beneficios li {
+      padding: 8px 0;
+      border-bottom: 1px solid #333;
+      font-size: 14px;
+    }
+    .beneficios li.inativo {
+      color: #777;
+      text-decoration: line-through;
+    }
+    .botao-plano {
+      margin-top: 30px;
+    }
+    .matriculese {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .matriculese h2 {
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+    .matriculese form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .form-group label {
+      margin-bottom: 0.5rem;
+      color: #f7d7d7;
+      font-weight: bold;
+    }
+    .form-group input {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #333;
+      color: #d6a1a1;
+    }
+    .form-group input::placeholder {
+      color: #eae1e1;
+    }
+    .matriculese button[type="submit"] {
+      background-image: var(--degrade-btn);
+      color: rgb(53, 42, 42);
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .matriculese button[type="submit"]:hover {
+      opacity: 0.9;
+    }
+    .status {
+      margin-top: 15px;
+      color: #00ff66;
+      font-size: 1rem;
+    }
+    .contato {
+      background-color: #0f0f0f;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .container-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .container-footer .box {
+      flex: 1 1 250px;
+      min-width: 250px;
+    }
+    .container-footer .box h3 {
+      margin-bottom: 15px;
+      color: #fe9611;
+    }
+    .container-footer .box p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .container-footer .share a {
+      display: inline-block;
+      margin-right: 10px;
+      color: #ccc;
+      transition: color 0.3s;
+    }
+    .container-footer .share a:hover {
+      color: #00ff66;
+    }
+    .treinadores {
+      padding: 3rem 2rem;
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+    }
+    .treinadores h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #cfebda;
+    }
+    .treinadores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .treinador-card {
+      background: #2c2c2c;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+    .treinador-card:hover {
+      transform: scale(1.05);
+    }
+    .treinador-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .treinador-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+      color: #fff;
+    }
+    .treinador-card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <a href="index.html"><h1>Superbody Fit <br> Academia</h1></a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="ul">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#plano">Planos</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#matriculese"><button class="btn-gradiente">Matricule-se</button></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="main-img slider">
+        <img src="a2.jpg" alt="Imagem1" class="active">
+        <img src="aee.jpg" alt="Imagem2">
+        <img src="a3.jpg" alt="Imagem3">
+        <div class="main-text-overlay">
+          <h1>Torne‑Se Mais Forte Do <br> Que Suas Desculpas.</h1>
+          <h2>Força, Foco & Vontade</h2>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="sobre" class="sobre">
+    <div class="container">
+      <div class="sobre-text">
+        <h1>Conheça a Academia Superbody Fit</h1>
+        <h2>Seja muito bem‑vindo à nossa Academia! Aqui, seu objetivo é a nossa missão. Oferecemos um ambiente motivador, com estrutura completa e profissionais dedicados para te acompanhar em cada passo rumo a uma vida mais saudável e ativa.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="galeria">
+    <h2>Galeria</h2>
+    <div class="galeria-grid">
+      <img src="academia05.jpg" alt="Imagem 1">
+      <img src="academia06.jpg" alt="Imagem 2">
+      <img src="acadenia01.jpg" alt="Imagem 3">
+      <img src="academia33.jpg" alt="Imagem 4">
+      <img src="academia04.jpg" alt="Imagem 5">
+      <img src="academia02.jpg" alt="Imagem 6">
+      <img src="academia1.jpg" alt="Imagem 7">
+      <img src="a1.jpg" alt="Imagem 8">
+    </div>
+  </section>
+
+  <section class="treinadores">
+    <h2>Conheça Nossos Treinadores</h2>
+    <div class="treinadores-grid">
+      <div class="treinador-card">
+        <img src="treinador3.jpg" alt="Treinador 1">
+        <h3>Pedro Silva</h3>
+        <p>Personal Trainer</p>
+      </div>
+      <div class="treinador-card">
+        <img src="treinador4.jpg" alt="Treinador 2">
+        <h3>Lucas Santos</h3>
+        <p>Preparador Físico</p>
+      </div>
+      <div class="treinador-card">
+        <img src="treinadora01.jpg" alt="Treinadora 3">
+        <h3>Maria Oliveira</h3>
+        <p>Instrutora de Pilates</p>
+      </div>
+      <div class="treinador-card">
+        <img src="trainadors3.jpg" alt="Treinador 4">
+        <h3>Fabiana Maria</h3>
+        <p>Preparadora Física</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plano" class="plano-section">
+    <h2>Conheça nossos Planos</h2>
+    <div class="plano-grid">
+      <div class="plano-card">
+        <h3>R$15 <span>/dia</span></h3>
+        <p class="plano-tipo">TREINO DE UM DIA</p>
+        <ul class="beneficios">
+          <li>Acesso de um dia</li>
+          <li>Treinamento em grupo</li>
+          <li class="inativo">Avaliação física gratuita</li>
+          <li class="inativo">Orientação Fitness Gratuita</li>
+          <li class="inativo">Nutricionista Particular</li>
+          <li class="inativo">Personal</li>
+          <li class="inativo">Acesso à 12 meses</li>
+        </ul>
+      </div>
+
+      <div class="plano-card destaque">
+        <h3>R$519 <span>/ano</span></h3>
+        <p class="plano-tipo destaque-titulo">PLANO ANUAL</p>
+        <ul class="beneficios">
+          <li>Acesso de um dia</li>
+          <li>Treinamento em grupo</li>
+          <li>Avaliação física gratuita</li>
+          <li>Orientação Fitness Gratuita</li>
+          <li>Nutricionista Particular</li>
+          <li>Personal</li>
+          <li>Acesso à 12 meses</li>
+        </ul>
+      </div>
+
+      <div class="plano-card">
+        <h3>R$67 <span>/mês</span></h3>
+        <p class="plano-tipo">PLANO MENSAL</p>
+        <ul class="beneficios">
+          <li>Acesso de um dia</li>
+          <li>Treinamento em grupo</li>
+          <li>Avaliação física gratuita</li>
+          <li>Orientação Fitness Gratuita</li>
+          <li>Nutricionista Particular</li>
+          <li class="inativo">Personal</li>
+          <li class="inativo">Acesso à 12 meses</li>
+        </ul>
+      </div>
+    </div>
+    <div class="botao-plano">
+      <button class="btn-gradiente">ESCOLHER UM PLANO</button>
+    </div>
+  </section>
+
+  <section id="matriculese" class="matriculese">
+    <h2>Matricule‑se Venha fazer parte do Time</h2>
+    <form id="contact-form" action="https://formspree.io/f/mgvnyybd" method="POST">
+      <div class="form-group">
+        <label for="name">Nome</label>
+        <input type="text" id="name" name="name" placeholder="Seu nome" required>
+      </div>
+
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp</label>
+        <input
+          type="tel"
+          id="whatsapp"
+          name="whatsapp"
+          placeholder="Digite seu WhatsApp (11 dígitos)"
+          maxlength="11"
+          minlength="11"
+          pattern="[0-9]{11}"
+          inputmode="numeric"
+          autocomplete="tel"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
+      </div>
+
+      <button type="submit">Enviar</button>
+      <p id="form-status" class="status"></p>
+    </form>
+  </section>
+
+  <footer id="contato" class="contato">
+    <div class="container-footer">
+      <div class="box">
+        <h3>Horário de Funcionamento</h3>
+        <p>Segunda: <i>7:00 - 22:00</i></p>
+        <p>Terça: <i>7:00 - 22:00</i></p>
+        <p>Quarta: <i>7:00 - 22:00</i></p>
+        <p>Quinta: <i>7:00 - 22:00</i></p>
+        <p>Sexta: <i>7:00 - 22:00</i></p>
+        <p>Sábado: <i>7:00 - 10:30</i></p>
+        <p>Domingo: <i>Fechado</i></p>
+      </div>
+      <div class="box">
+        <h3>Nossos Contatos</h3>
+        <p><i class="fas fa-phone"></i> +55 31 9 8784‑4342</p>
+      </div>
+      <div class="box">
+        <h3>Nossos Contatos</h3>
+        <p><i class="fas fa-phone"></i> +55 31 9 8976‑5434</p>
+        <p><i class="fas fa-envelope"></i> superbodyfit@gmail.com</p>
+        <p><i class="fas fa-map"></i> São Paulo, Brasil</p>
+      </div>
+      <div class="box">
+        <h3>Redes Sociais</h3>
+        <div class="share">
+          <a href="https://www.facebook.com/?locale=pt_BR" class="fab fa-facebook-f"></a>
+          <a href="https://x.com/" class="fab fa-twitter"></a>
+          <a href="https://br.linkedin.com/" class="fab fa-linkedin"></a>
+          <a href="https://br.pinterest.com/" class="fab fa-pinterest"></a>
+        </div>
+      </div>
+    </div>
+    <br>
+    <p>© 2025 Academia Superbody Fit - Seu treino na palma da mão</p>
+  </footer>
+
+  <script>
+    // Registro do Service Worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado"))
+        .catch(err => console.log("Erro no SW:", err));
+    }
+
+    // Menu hambúrguer
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.querySelector('.ul');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    // Carrossel simples (troca automática)
+    const slides = document.querySelectorAll('.slider img');
+    let currentIndex = 0;
+
+    function showNextSlide() {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slides[currentIndex].classList.add('active');
+    }
+
+    setInterval(showNextSlide, 5000);
+  </script>
+</body>
+</html>

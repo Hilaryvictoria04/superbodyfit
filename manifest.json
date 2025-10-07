@@ -1,0 +1,23 @@
+{
+    "name": "Academia Superbody Fit",
+    "short-name": "Superbody Fit",
+    "display": "standalone",
+    "background-color": "#ffffff",
+    "treme-color": "#000000",
+    "orientation": "portrait",
+    "icons": [
+    {
+       "src": "icone-192 (2).png ",
+       "sizes": "192x192 ",
+       "type": "image/png "
+
+    },
+    {
+       "src": "icone-512 (1).png ",
+       "sizes": "512x512 ",
+       "type": "image/png " 
+      }
+  ]
+
+
+}
